@@ -1,0 +1,49 @@
+{
+  "name": "Luma Escapes — Sovereign Travel Concierge",
+  "short_name": "Luma Escapes",
+  "description": "Door-to-door AI travel curation: verified IATA flights, private chauffeur arrival, 9.0+ boutique stays & skip-the-line experiences with $0 markup.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080C0E",
+  "theme_color": "#080C0E",
+  "categories": ["travel", "lifestyle", "navigation"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Rome Spring Escape",
+      "short_name": "Rome Trip",
+      "description": "4-Night Rome VIP Arena & Boutique Stay",
+      "url": "/?trip=rome-spring",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dubai Winter Sun",
+      "short_name": "Dubai Trip",
+      "description": "5-Night Dubai Sky Pool & Marina Yacht",
+      "url": "/?trip=dubai-winter",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Seasonal Deals",
+      "short_name": "VIP Deals",
+      "description": "Browse all 8 seasonal escape blueprints",
+      "url": "/seasonal",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

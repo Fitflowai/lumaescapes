@@ -1,0 +1,7 @@
+# Render Static Sites Rewrite & Redirect Rules for LUMA ESCAPES (LumaEscapes.com)
+/about       /index.html   200
+/faq         /index.html   200
+/privacy     /index.html   200
+/seasonal    /index.html   200
+/deals       /index.html   200
+/admin       /index.html   200

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /*?studio=owner
+
+Sitemap: https://lumaescapes.com/sitemap.xml
