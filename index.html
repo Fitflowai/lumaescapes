@@ -3243,7 +3243,7 @@ body.ivory-editorial .app-platform-pills span {
                 <span>Travelpayouts 6-Digit Marker ID (Flights + Hotels)</span>
                 <a href="https://www.travelpayouts.com" target="_blank" rel="noopener">Open Dashboard ↗</a>
               </label>
-              <input type="text" id="cfgTpMarker" value="607865" placeholder="607865" />
+              <input type="text" id="cfgTpMarker" value="152739" placeholder="152739" />
             </div>
 
             <div class="form-row">
@@ -3281,6 +3281,16 @@ body.ivory-editorial .app-platform-pills span {
             <div class="form-row">
               <label><span>GetYourGuide Partner ID (Optional)</span></label>
               <input type="text" id="cfgGygId" placeholder="e.g. ABCD123" />
+            </div>
+
+            <div class="form-row">
+              <label><span>Pinterest Domain Verification Code (<code>p:domain_verify</code>)</span></label>
+              <input type="text" id="cfgPinterestVerify" placeholder="Paste code or full <meta name='p:domain_verify'...>" />
+            </div>
+
+            <div class="form-row">
+              <label><span>Google Analytics 4 ID (<code>G-XXXXXXXXXX</code>)</span></label>
+              <input type="text" id="cfgGa4Id" placeholder="e.g. G-8K9L2M3N4P" />
             </div>
 
             <button type="submit" class="btn-gold" style="width:100%; justify-content:center; border:none; cursor:pointer; margin-top:0.4rem;">
@@ -3485,7 +3495,7 @@ body.ivory-editorial .app-platform-pills span {
           <li>Direct Official Partner Parity</li>
           <li>Free 24-Hour Tour Cancellation</li>
           <li>Flight-Tracked Arrival Chauffeurs</li>
-          <li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="21424e4f424844534644614d544c40445242405144520f424e4c">[email&#160;protected]</a></li>
+          <li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cdaea2a3aea4a8bfaaa88da1b8a0aca8beaeacbda8bee3aea2a0">[email&#160;protected]</a></li>
         </ul>
       </div>
     </div>
@@ -3923,7 +3933,7 @@ function buildFlightAffiliateOptions({
 }) {
   const orig = (originCode || "AMS").toUpperCase().slice(0, 3);
   const dest = (destCode || city.slice(0, 3)).toUpperCase().slice(0, 3);
-  const marker = isConfigured(config.travelpayoutsMarker) ? config.travelpayoutsMarker : "500000";
+  const marker = isConfigured(config.travelpayoutsMarker) ? config.travelpayoutsMarker : "152739";
   const camref = isConfigured(config.expediaCamref) ? config.expediaCamref : "luma_bundle";
   const ddmmDep = formatDdMm(checkIn);
   const ddmmRet = formatDdMm(checkOut);
@@ -4076,7 +4086,7 @@ function buildHotelAffiliateLink({
   }
 
   if (network === "travelpayouts") {
-    const marker = isConfigured(config.travelpayoutsMarker) ? config.travelpayoutsMarker : "607865";
+    const marker = isConfigured(config.travelpayoutsMarker) ? config.travelpayoutsMarker : "152739";
     const trs = config.travelpayoutsTrs || "607865";
     const targetBooking = `https://www.booking.com/searchresults.html?ss=${query}&checkin=${checkIn || ""}&checkout=${checkOut || ""}&group_adults=${adults}`;
     return {
@@ -5642,15 +5652,15 @@ function generateTripPlan(input, config) {
 
 
 function __loadCfg() {
-  return __getJson("luma_cfg_v6_607865", () => ({ ...DEFAULT_CONFIG, brandName: "LUMA ESCAPES", travelpayoutsMarker: "607865", travelpayoutsTrs: "607865" }));
+  return __getJson("luma_cfg_v7_152739", () => ({ ...DEFAULT_CONFIG, brandName: "LUMA ESCAPES", travelpayoutsMarker: "152739", travelpayoutsTrs: "607865" }));
 }
 function __saveCfg(patch) {
   const next = { ...__loadCfg(), ...patch };
-  __setJson("luma_cfg_v6_607865", next);
+  __setJson("luma_cfg_v7_152739", next);
   return next;
 }
 function __loadDataStore() {
-  return __getJson("luma_store_v6_607865", () => {
+  return __getJson("luma_store_v7_152739", () => {
     const cfg = __loadCfg();
     const s1 = generateTripPlan({ origin: "LHR", destination: "Amsterdam (AMS)", season: "spring", nights: 4, adults: 2, budgetUsd: 2100, vibe: "couples" }, cfg);
     const s2 = generateTripPlan({ origin: "AMS", destination: "Rome (FCO)", season: "autumn", nights: 4, adults: 2, budgetUsd: 2200, vibe: "foodie" }, cfg);
@@ -5658,7 +5668,7 @@ function __loadDataStore() {
     return { itineraries: { [s1.id]: s1, [s2.id]: s2, [s3.id]: s3 }, clicks: [], confirmedBookings: [] };
   });
 }
-function __saveDataStore(st) { __setJson("luma_store_v6_607865", st); }
+function __saveDataStore(st) { __setJson("luma_store_v7_152739", st); }
 const __origFetch = window.fetch ? window.fetch.bind(window) : null;
 window.fetch = async function(input, init = {}) {
   const urlStr = typeof input === "string" ? input : input.url;
@@ -7146,7 +7156,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const rawDest = document.getElementById("mcDestSelect")?.value || "dubai-winter|DXB|Dubai";
     const [tripSlug, destIata, cityLabel] = rawDest.split("|");
     const lang = document.getElementById("mcLangSelect")?.value || "en";
-    const tpMarker = (document.getElementById("cfgTpMarker")?.value || "").trim() || "607865";
+    const tpMarker = (document.getElementById("cfgTpMarker")?.value || "").trim() || "152739";
 
     // Pre-filled Aviasales flight deep link (21 days from today, 5 nights, 2 adults)
     const depD = new Date();
@@ -7272,6 +7282,34 @@ document.addEventListener("DOMContentLoaded", async () => {
       const studioBtn = cleanClone.querySelector("#ownerModeToggleBtn");
       if (studioBtn) studioBtn.classList.add("owner-only-el");
 
+      // Inject Pinterest <meta name="p:domain_verify"> + GA4 gtag.js into <head> if entered!
+      const rawPin = (document.getElementById("cfgPinterestVerify")?.value || "").trim();
+      const pinContentMatch = rawPin.match(/content=["']([^"']+)["']/i);
+      const pinCode = pinContentMatch ? pinContentMatch[1] : rawPin.replace(/[<>"']/g, "");
+      const ga4Id = (document.getElementById("cfgGa4Id")?.value || "").trim().replace(/[^A-Za-z0-9-]/g, "");
+
+      const headEl = cleanClone.querySelector("head");
+      if (headEl && pinCode) {
+        cleanClone.querySelector('meta[name="p:domain_verify"]')?.remove();
+        const m = document.createElement("meta");
+        m.setAttribute("name", "p:domain_verify");
+        m.setAttribute("content", pinCode);
+        headEl.insertBefore(m, headEl.firstChild);
+      }
+      if (headEl && ga4Id && ga4Id.startsWith("G-")) {
+        cleanClone.querySelector("#lumaGa4Loader")?.remove();
+        cleanClone.querySelector("#lumaGa4Init")?.remove();
+        const s1 = document.createElement("script");
+        s1.id = "lumaGa4Loader";
+        s1.async = true;
+        s1.src = `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`;
+        const s2 = document.createElement("script");
+        s2.id = "lumaGa4Init";
+        s2.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');`;
+        headEl.appendChild(s1);
+        headEl.appendChild(s2);
+      }
+
       let rawHtml = "<!DOCTYPE html>\n" + cleanClone.outerHTML;
       const hardcodedJson = JSON.stringify(cfgPatch);
       rawHtml = rawHtml.replace(
@@ -7354,5 +7392,5 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a644869e1cf04a19',t:'MTc5NjMyMTQwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a644869e1cf04a19',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64564a9fa2c0adc',t:'MTc5NjMzMDQ5Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64564a9fa2c0adc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
